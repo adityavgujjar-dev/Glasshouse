@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f5f0" />
+    <meta name="description" content="Your focused study space for DECA finance events." />
+    <title>DECA Finance Lab | Local Study Hub</title>
+    <link rel="stylesheet" href="src/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#home" aria-label="DECA Finance Lab home"><span class="brand-mark">▤</span><span class="brand-name">DECA <b>FINANCE LAB</b></span></a>
+        <nav class="main-nav" aria-label="Main navigation"><a href="#plan">Study plan</a><a href="#terms">Key terms</a><a href="#quiz">Practice quiz</a></nav>
+        <div class="creator-credit">Created by <button class="creator-link" type="button" data-open-autobiography>Aditya Gujjar</button></div>
+      </header>
+
+      <main id="home">
+        <section class="hero content-width" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR FINANCE EVENT, IN FOCUS</div>
+            <h1 id="hero-title">Know the numbers.<br /><span>Own the room.</span></h1>
+            <p class="hero-description">A smarter way to prep for DECA finance events. Build your knowledge a little every day, then bring it all together.</p>
+            <a class="primary-button" href="#plan">Start studying <span aria-hidden="true">↘</span></a>
+            <div class="hero-meta"><span>◎ &nbsp;14-day guided plan</span><i></i><span>◷ &nbsp;At your own pace</span></div>
+          </div>
+          <div class="hero-visual"><img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="An organized desk ready for focused study" /><div class="visual-caption"><span class="caption-icon">✓</span><span><b>Your next move starts here</b><small>One focused session at a time</small></span><span class="caption-arrow">↗</span></div><span class="visual-index">01 / THE STUDY DESK</span></div>
+        </section>
+
+        <section class="overview content-width" aria-label="Study progress overview">
+          <div class="overview-label"><span class="section-kicker">YOUR DASHBOARD</span><span class="today-label">THE FINANCE CLUSTER <span>•</span> EXAM PREP</span></div>
+          <div class="overview-stats">
+            <div class="stat-item"><span class="stat-icon coral">◎</span><div><span class="stat-value"><span id="completed-count">0</span><small> / 14</small></span><span class="stat-label">study days done</span></div></div>
+            <div class="stat-item"><span class="stat-icon gold">▤</span><div><span class="stat-value">10<small> cards</small></span><span class="stat-label">in your term deck</span></div></div>
+            <div class="stat-item"><span class="stat-icon green">★</span><div><span class="stat-value">210<small> questions</small></span><span class="stat-label">across daily quizzes</span></div></div>
+            <a href="#plan" class="overview-link">Keep your momentum <span>→</span></a>
+          </div>
+        </section>
+
+        <section class="study-section content-width" id="plan">
+          <div class="section-heading"><div><span class="section-kicker">01 / YOUR ROADMAP</span><h2>Fourteen days. A little sharper every day.</h2><p>Small, focused sessions add up. Check off each day as you go.</p></div><div class="progress-wrap"><div class="progress-copy"><span>YOUR PROGRESS</span><b><span id="progress-count">0</span><small> / 14 DAYS</small></b></div><div class="progress-track" id="progress-track" role="progressbar" aria-label="Study plan progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"><span id="progress-fill" style="width: 0%"></span></div><span class="progress-percent" id="progress-percent">0% complete</span></div></div>
+          <div class="plan-list" id="study-days"></div>
+          <p class="plan-note">✓ &nbsp;Your progress is saved on this device.</p>
+        </section>
+
+        <section class="tools-section" aria-label="Study tools"><div class="content-width">
+          <div class="tools-intro"><span class="section-kicker">02 / BUILD YOUR RECALL</span><h2>Make the ideas stick.</h2><p>Get quick with the language, then put your knowledge to work.</p></div>
+          <div class="tools-grid">
+            <section class="terms-tool" id="terms" aria-labelledby="terms-heading">
+              <div class="tool-topline"><span class="tool-icon">▤</span><span class="tool-label">QUICK REVIEW</span><span class="tool-count" id="card-count">01 <i>/</i> 10</span></div>
+              <div class="tool-title"><div><span class="section-kicker">FLASHCARD DECK</span><h3 id="terms-heading">Finance, front to back.</h3></div><span class="deck-badge">▤ &nbsp;10 TERMS</span></div>
+              <button class="flashcard" id="flashcard" aria-label="Reveal definition"></button>
+              <div class="deck-controls"><button class="icon-button" id="previous-card" aria-label="Previous flashcard">←</button><div class="deck-dots" id="deck-dots" aria-hidden="true"></div><button class="icon-button" id="next-card" aria-label="Next flashcard">→</button></div>
+            </section>
+
+            <section class="quiz-tool" id="quiz" aria-labelledby="quiz-heading">
+              <div class="tool-topline"><span class="tool-icon coral-icon">◷</span><span class="tool-label">PUT IT TO THE TEST</span><span class="tool-count">08 QUESTIONS</span></div>
+              <div class="tool-title"><div><span class="section-kicker">TIMED PRACTICE</span><h3 id="quiz-heading">Ready when you are.</h3></div></div>
+              <div id="quiz-panel"></div>
+              <div class="quiz-footnote"><span>✓ &nbsp;Answers explained as you go</span><span>NO PRESSURE, JUST PRACTICE</span></div>
+            </section>
+          </div>
+        </div></section>
+
+        <section class="cluster-picker content-width" aria-labelledby="cluster-picker-title">
+          <div class="cluster-picker-heading"><div><span class="section-kicker">CHOOSE YOUR EXAM</span><h2 id="cluster-picker-title">Which cluster are you studying?</h2></div><span class="cluster-picker-note">One 14-day roadmap for each track</span></div>
+          <div class="cluster-options" id="cluster-options" role="radiogroup" aria-label="DECA cluster exam"></div>
+        </section>
+      </main>
+
+      <footer class="footer content-width"><a class="brand footer-brand" href="#home"><span class="brand-mark">▤</span><span class="brand-name">DECA <b>FINANCE LAB</b></span></a><span class="creator-credit">Created by <button class="creator-link" type="button" data-open-autobiography>Aditya Gujjar</button></span><a href="#home" class="back-top">BACK TO TOP &nbsp;⌃</a></footer>
+    </div>
+
+    <dialog class="author-dialog" id="author-dialog" aria-labelledby="author-title">
+      <button class="dialog-close" type="button" data-close-autobiography aria-label="Close biography">×</button>
+      <div class="author-dialog-grid">
+        <figure class="author-portrait"><img src="mog adi.jpg" alt="Aditya Gujjar" onerror="this.remove(); this.parentElement.classList.add('portrait-fallback')" /><figcaption><span>ADITYA GUJJAR</span><small>LIBERTY HIGH SCHOOL · DECA</small></figcaption></figure>
+        <article class="author-biography">
+          <span class="section-kicker">MEET THE CREATOR</span>
+          <h2 id="author-title">Built from experience.<br />Designed for competitors.</h2>
+          <p>Aditya Gujjar is a dedicated student-athlete and active member of the DECA chapter at Liberty High School in Renton, Washington. Balancing the discipline of varsity cross-country and track with his passion for business and leadership, Aditya brings strong teamwork, analytical thinking, and competitive drive to his DECA events. Through his involvement in the program, he continues to develop practical skills in marketing, finance, and entrepreneurship while representing the Liberty community.</p>
+          <div class="author-tags"><span>STUDENT-ATHLETE</span><span>DECA MEMBER</span><span>FUTURE LEADER</span></div>
+        </article>
+      </div>
+    </dialog>
+
+    <script src="src/daily-content.js"></script>
+    <script src="src/rich-briefings.js"></script>
+    <script src="src/cluster-courses.js"></script>
+    <script>
+      let selectedClusterKey = localStorage.getItem('deca-selected-cluster') || 'finance'
+      let selectedCluster = window.decaClusterCourses[selectedClusterKey]
+      let studyDays = selectedCluster.days.map((day) => [day.title, day.detail])
+      let lessonData = selectedCluster.days
+      const cards = [
+        ['Compound interest', 'INVESTING', 'Interest earned on both the original principal and the interest already accumulated.', 'A savings balance grows faster over time when each period’s interest stays invested.'],
+        ['Liquidity', 'BANKING', 'How quickly an asset can be turned into cash without losing much of its value.', 'A checking account is highly liquid; a building is not.'],
+        ['Credit utilization', 'CREDIT', 'The share of available revolving credit currently in use.', 'Using $300 of a $1,000 limit means 30% utilization.'],
+        ['Diversification', 'INVESTING', 'Spreading investments across assets to reduce exposure to any one risk.', 'Owning a mix of industries can soften the impact of one company falling.'],
+        ['Cash flow', 'ACCOUNTING', 'The movement of money into and out of a person or business over time.', 'A profitable business can still struggle if customers pay late.'],
+        ['Annual percentage rate', 'CREDIT', 'The yearly cost of borrowing, expressed as a percentage and including certain fees.', 'Compare APRs, not just monthly payments, when evaluating loan offers.'],
+        ['Net worth', 'PLANNING', 'The value of everything owned minus everything owed.', 'Assets of $8,000 and debts of $2,500 create a $5,500 net worth.'],
+        ['Break-even point', 'BUSINESS MATH', 'The sales level at which total revenue equals total costs.', 'At break-even, a business has covered its costs but has not made a profit.'],
+        ['Depreciation', 'ACCOUNTING', 'The allocation of a tangible asset’s cost over its useful life.', 'A delivery van’s cost is recognized over the years it helps the business.'],
+        ['Risk tolerance', 'INVESTING', 'An investor’s ability and willingness to handle changes in investment value.', 'A long time horizon may make market swings easier to tolerate.']
+      ]
+      const questions = [
+        ['A customer pays $80 toward a $400 credit card balance. What is the new balance, before interest or fees?', ['$320', '$400', '$480', '$80'], 0, 'Subtract the payment from the balance: $400 − $80 = $320.'],
+        ['Which statement shows a company’s revenues and expenses over a period of time?', ['Balance sheet', 'Income statement', 'Bank reconciliation', 'Credit report'], 1, 'The income statement summarizes revenues and expenses over a period.'],
+        ['Why might an investor diversify a portfolio?', ['To guarantee a profit', 'To eliminate all market risk', 'To reduce reliance on one investment', 'To avoid setting financial goals'], 2, 'Diversification spreads exposure, which can reduce the impact of a single investment performing poorly.'],
+        ['A business has $12,000 in revenue and $9,000 in expenses. What is its net income?', ['$3,000', '$9,000', '$12,000', '$21,000'], 0, 'Net income is revenue minus expenses: $12,000 − $9,000 = $3,000.'],
+        ['Which is generally the most liquid asset?', ['A house', 'A checking account balance', 'A long-term certificate of deposit', 'A company vehicle'], 1, 'Money in a checking account is readily available for spending, so it is highly liquid.'],
+        ['What does a budget primarily help someone do?', ['Predict every emergency', 'Track income and plan spending', 'Increase a credit limit', 'Remove all financial risk'], 1, 'A budget organizes income and planned expenses to guide decisions.'],
+        ['Which action is most likely to lower credit utilization?', ['Close every credit account', 'Increase the balance owed', 'Pay down revolving balances', 'Apply for several loans at once'], 2, 'Paying down balances reduces the share of available credit being used.'],
+        ['What is the break-even point?', ['When total revenue equals total costs', 'When a loan is fully repaid', 'When expenses exceed revenue', 'When cash flow is negative'], 0, 'At break-even, the business has neither profit nor loss because revenue matches costs.']
+      ]
+
+      let completedDays = []
+      let dayNotes = {}
+      let openDay = -1
+      let dailyQuizSessions = {}
+      function storageKey() { return `deca-cluster-${selectedClusterKey}-completed-days` }
+      function notesKey() { return `deca-cluster-${selectedClusterKey}-notes` }
+      function loadClusterState() {
+        completedDays = []
+        dayNotes = {}
+        openDay = -1
+        dailyQuizSessions = {}
+        try {
+          const saved = JSON.parse(localStorage.getItem(storageKey()) || '[]')
+          if (Array.isArray(saved)) completedDays = saved.filter((day) => Number.isInteger(day) && day >= 0 && day < studyDays.length)
+        } catch (_) {}
+        try {
+          const savedNotes = JSON.parse(localStorage.getItem(notesKey()) || '{}')
+          if (savedNotes && typeof savedNotes === 'object' && !Array.isArray(savedNotes)) dayNotes = savedNotes
+        } catch (_) {}
+      }
+      loadClusterState()
+
+      const studyList = document.getElementById('study-days')
+      function escapeHTML(value) {
+        return String(value).replace(/[&<>"']/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character])
+      }
+      function formatLessonValue(value, unit) {
+        if (unit === 'k') return `$${value}k`
+        if (unit === '$') return `$${value}`
+        if (unit === '%') return `${value}%`
+        return `${value} ${unit}`
+      }
+      function getDailyQuizOptions(dayIndex, questionIndex) {
+        const question = lessonData[dayIndex].quiz[questionIndex]
+        const sourceOptions = [question.answer, ...question.distractors]
+        const correctIndex = (dayIndex + questionIndex) % sourceOptions.length
+        const options = sourceOptions.map((_, optionIndex) => sourceOptions[(optionIndex - correctIndex + sourceOptions.length) % sourceOptions.length])
+        return { question, options, correctIndex }
+      }
+      function renderDailyQuiz(index) {
+        const lesson = lessonData[index]
+        const session = dailyQuizSessions[index]
+        if (!session) return `<div class="daily-quiz-intro"><p>15 questions cover today’s core ideas, calculations, and applications. See an explanation after every answer.</p><button class="primary-button quiz-start" data-start-daily-quiz="${index}">Start day ${index + 1} quiz <span>→</span></button></div>`
+        if (session.current === lesson.quiz.length) {
+          const score = session.answers.reduce((total, answer, questionIndex) => total + (answer === getDailyQuizOptions(index, questionIndex).correctIndex ? 1 : 0), 0)
+          return `<div class="quiz-result daily-quiz-result"><div class="result-medal">★</div><span class="section-kicker">DAY ${index + 1} QUIZ COMPLETE</span><strong>${score}<small> / 15</small></strong><p>${score >= 13 ? 'Excellent command of this topic.' : score >= 9 ? 'Good progress. Review explanations for missed questions.' : 'Review the briefing, then retry to strengthen recall.'}</p><div class="result-score-line"><span>ACCURACY</span><b>${Math.round(score / 15 * 100)}%</b></div><button class="primary-button quiz-start" data-retry-daily-quiz="${index}">↻ &nbsp;Retake this quiz</button></div>`
+        }
+        const questionIndex = session.current
+        const { question, options, correctIndex } = getDailyQuizOptions(index, questionIndex)
+        const selectedAnswer = session.answers[questionIndex]
+        return `<div class="daily-quiz-active"><div class="quiz-progress-line"><span>QUESTION ${questionIndex + 1} <i>/ 15</i></span><span>${questionIndex + 1} OF 15</span></div><div class="quiz-bar"><span style="width:${((questionIndex + 1) / 15) * 100}%"></span></div><h5>${escapeHTML(question.prompt)}</h5><div class="answer-list">${options.map((option, optionIndex) => {const isCorrect = optionIndex === correctIndex; const answerClass = selectedAnswer === null ? '' : isCorrect ? ' answer-correct' : selectedAnswer === optionIndex ? ' answer-incorrect' : ' answer-muted'; return `<button class="answer-option${answerClass}" data-daily-answer="${index}-${optionIndex}" ${selectedAnswer !== null ? 'disabled' : ''}><span class="answer-letter">${String.fromCharCode(65 + optionIndex)}</span><span>${escapeHTML(option)}</span>${selectedAnswer !== null && isCorrect ? '<span>✓</span>' : ''}</button>`}).join('')}</div>${selectedAnswer !== null ? `<div class="answer-explanation${selectedAnswer === correctIndex ? ' is-right' : ''}"><b>${selectedAnswer === correctIndex ? 'That’s right.' : 'Not quite.'}</b> ${escapeHTML(question.explanation)}</div><button class="next-question" data-next-daily-quiz="${index}">${questionIndex === 14 ? 'See your score' : 'Next question'} <span>→</span></button>` : ''}</div>`
+      }
+      function renderLesson(index) {
+        const lesson = lessonData[index]
+        const maxValue = Math.max(...lesson.graph.map((item) => item.value))
+        const briefingLabels = ['CORE IDEA', 'BUILD THE MODEL', 'WORKED REASONING', 'COMMON MISCONCEPTION', 'PRACTICE TO MASTERY', 'DEEPER APPLICATION', 'TRANSFER TEST', 'FINAL INTEGRATION']
+        const briefingContent = lesson.briefing.map((paragraph, paragraphIndex) => {
+          const aid = paragraphIndex === 3 || paragraphIndex === 5 || paragraphIndex === 7 ? lesson.visualAids?.[(paragraphIndex - 3) / 2] : null
+          const aidMarkup = aid ? `<aside class="briefing-visual"><span>${escapeHTML(aid.title)}</span><div class="briefing-visual-items">${aid.items.map((item) => `<b>${escapeHTML(item)}</b>`).join('')}</div></aside>` : ''
+          return `<div class="briefing-section"><span class="briefing-label">${briefingLabels[paragraphIndex] || 'EXPANDED LEARNING'}</span><p>${escapeHTML(paragraph)}</p>${aidMarkup}</div>`
+        }).join('')
+        return `<div class="lesson-panel" id="lesson-${index}" ${openDay === index ? '' : 'hidden'}>
+          <section class="lesson-roadmap"><span class="section-kicker">TODAY’S TOPIC ROADMAP</span><ol>${lesson.roadmap.map((step, stepIndex) => `<li><span>${String(stepIndex + 1).padStart(2, '0')}</span>${escapeHTML(step)}</li>`).join('')}</ol></section>
+          <section class="lesson-briefing"><span class="section-kicker">EXTENSIVE DAY BRIEFING</span>${briefingContent}</section>
+          <section class="lesson-block lesson-chart"><span class="section-kicker">${escapeHTML(lesson.chartTitle)}</span><div class="lesson-bars">${lesson.graph.map(({ label, value }) => `<div class="lesson-bar-row"><span>${escapeHTML(label)}</span><div class="lesson-bar-track"><i style="width:${Math.max(4, value / maxValue * 100)}%"></i></div><b>${formatLessonValue(value, lesson.unit)}</b></div>`).join('')}</div><small>${escapeHTML(lesson.chartNote)}</small></section>
+          <section class="lesson-block lesson-quiz"><div class="daily-quiz-heading"><div><span class="section-kicker">DAILY CHECK / 15 QUESTIONS</span><h4>${escapeHTML(lesson.title)}: knowledge check</h4></div>${dailyQuizSessions[index] && dailyQuizSessions[index].current < 15 ? `<span class="daily-quiz-count">${dailyQuizSessions[index].current + 1} / 15</span>` : ''}</div>${renderDailyQuiz(index)}</section>
+          <label class="lesson-notes lesson-notes-full"><span class="section-kicker">MY NOTES</span><textarea data-notes="${index}" rows="3" placeholder="Write a formula, question, or reminder…">${escapeHTML(dayNotes[index] || '')}</textarea><small>Saved on this device</small></label>
+          <aside class="lesson-conclusion"><span class="section-kicker">DAY CONCLUSION</span><p>${escapeHTML(lesson.conclusion)}</p></aside>
+        </div>`
+      }
+      function renderDays() {
+        studyList.innerHTML = studyDays.map(([title, detail], index) => {
+          const done = completedDays.includes(index)
+          const expanded = openDay === index
+          return `<article class="plan-entry${done ? ' is-complete' : ''}${expanded ? ' is-open' : ''}"><div class="plan-row"><span class="day-number">${String(index + 1).padStart(2, '0')}</span><button class="day-check" data-toggle-day="${index}" aria-label="Mark ${escapeHTML(title)} ${done ? 'incomplete' : 'complete'}" aria-pressed="${done}">${done ? '✓' : ''}</button><button class="day-open" data-open-day="${index}" aria-expanded="${expanded}" aria-controls="lesson-${index}"><span class="day-copy"><b>${escapeHTML(title)}</b><small>${escapeHTML(detail)}</small></span><span class="day-tag">${index < 7 ? 'WEEK 01' : 'WEEK 02'}</span><span class="row-arrow">${expanded ? '⌄' : '↗'}</span></button></div>${renderLesson(index)}</article>`
+        }).join('')
+        const percent = Math.round(completedDays.length / studyDays.length * 100)
+        document.getElementById('completed-count').textContent = completedDays.length
+        document.getElementById('progress-count').textContent = completedDays.length
+        document.getElementById('progress-percent').textContent = `${percent}% complete`
+        document.getElementById('progress-fill').style.width = `${percent}%`
+        document.getElementById('progress-track').setAttribute('aria-valuenow', percent)
+        try { localStorage.setItem(storageKey(), JSON.stringify(completedDays)) } catch (_) {}
+      }
+      studyList.addEventListener('click', (event) => {
+        const toggle = event.target.closest('[data-toggle-day]')
+        if (toggle) {
+          const day = Number(toggle.dataset.toggleDay)
+          completedDays = completedDays.includes(day) ? completedDays.filter((item) => item !== day) : [...completedDays, day]
+          renderDays()
+          return
+        }
+        const open = event.target.closest('[data-open-day]')
+        if (open) openDay = openDay === Number(open.dataset.openDay) ? -1 : Number(open.dataset.openDay)
+        const start = event.target.closest('[data-start-daily-quiz], [data-retry-daily-quiz]')
+        if (start) {
+          const dayIndex = Number(start.dataset.startDailyQuiz ?? start.dataset.retryDailyQuiz)
+          dailyQuizSessions[dayIndex] = { current: 0, answers: Array(lessonData[dayIndex].quiz.length).fill(null) }
+          renderDays()
+          return
+        }
+        const answer = event.target.closest('[data-daily-answer]')
+        if (answer) {
+          const [dayValue, optionValue] = answer.dataset.dailyAnswer.split('-')
+          const dayIndex = Number(dayValue)
+          const optionIndex = Number(optionValue)
+          const session = dailyQuizSessions[dayIndex]
+          if (session && session.answers[session.current] === null) session.answers[session.current] = optionIndex
+          renderDays()
+          return
+        }
+        const next = event.target.closest('[data-next-daily-quiz]')
+        if (next) {
+          const dayIndex = Number(next.dataset.nextDailyQuiz)
+          dailyQuizSessions[dayIndex].current += 1
+          renderDays()
+          return
+        }
+        if (!open) return
+        renderDays()
+      })
+      studyList.addEventListener('input', (event) => {
+        const notes = event.target.closest('[data-notes]')
+        if (!notes) return
+        dayNotes[notes.dataset.notes] = notes.value
+        try { localStorage.setItem(notesKey(), JSON.stringify(dayNotes)) } catch (_) {}
+      })
+
+      const clusterOptions = document.getElementById('cluster-options')
+      function renderClusterOptions() {
+        clusterOptions.innerHTML = Object.entries(window.decaClusterCourses).map(([key, course]) => `
+          <button class="cluster-option${key === selectedClusterKey ? ' is-active' : ''}" type="button" data-cluster="${key}" role="radio" aria-checked="${key === selectedClusterKey}">
+            <span class="cluster-option-mark">${key === 'finance' ? 'FIN' : key === 'core' ? 'CORE' : key === 'bma' ? 'Mgt' : key === 'entrepreneurship' ? 'ENT' : key === 'hospitality' ? 'H&T' : 'MKT'}</span>
+            <span><b>${escapeHTML(course.name)}</b><small>${escapeHTML(course.detail)}</small></span>
+          </button>`).join('')
+      }
+      clusterOptions.addEventListener('click', (event) => {
+        const option = event.target.closest('[data-cluster]')
+        if (!option) return
+        selectedClusterKey = option.dataset.cluster
+        selectedCluster = window.decaClusterCourses[selectedClusterKey]
+        studyDays = selectedCluster.days.map((day) => [day.title, day.detail])
+        lessonData = selectedCluster.days
+        try { localStorage.setItem('deca-selected-cluster', selectedClusterKey) } catch (_) {}
+        loadClusterState()
+        renderClusterOptions()
+        renderDays()
+        document.getElementById('cluster-picker-title').textContent = `${selectedCluster.name} · 14-Day Plan`
+        document.querySelector('.today-label').innerHTML = `${escapeHTML(selectedCluster.name)} <span>•</span> EXAM PREP`
+        document.querySelector('.hero-description').textContent = `A smarter way to prep for ${selectedCluster.name} DECA events. Build your knowledge a little every day, then bring it all together.`
+      })
+      renderClusterOptions()
+      document.getElementById('cluster-picker-title').textContent = `${selectedCluster.name} · 14-Day Plan`
+      renderDays()
+
+      let activeCard = 0
+      let cardFlipped = false
+      function renderCard() {
+        const [term, category, definition, example] = cards[activeCard]
+        const card = document.getElementById('flashcard')
+        document.getElementById('card-count').innerHTML = `${String(activeCard + 1).padStart(2, '0')} <i>/</i> 10`
+        document.getElementById('deck-dots').innerHTML = cards.map((_, index) => `<span class="${index === activeCard ? 'active' : ''}"></span>`).join('')
+        if (cardFlipped) {
+          card.classList.add('flipped')
+          card.setAttribute('aria-label', 'Show term')
+          card.innerHTML = `<span class="card-category">THE DEFINITION</span><span class="card-definition">${definition}</span><span class="card-example"><b>IN PRACTICE</b>${example}</span>`
+        } else {
+          card.classList.remove('flipped')
+          card.setAttribute('aria-label', 'Reveal definition')
+          card.innerHTML = `<span class="card-category">${category}</span><span class="card-main-term">${term}</span><span class="flip-prompt">↻ &nbsp;TAP TO REVEAL</span>`
+        }
+      }
+      document.getElementById('flashcard').addEventListener('click', () => { cardFlipped = !cardFlipped; renderCard() })
+      function moveCard(direction) { activeCard = (activeCard + direction + cards.length) % cards.length; cardFlipped = false; renderCard() }
+      document.getElementById('previous-card').addEventListener('click', () => moveCard(-1))
+      document.getElementById('next-card').addEventListener('click', () => moveCard(1))
+      renderCard()
+
+      const quizPanel = document.getElementById('quiz-panel')
+      let quizPhase = 'intro'
+      let questionIndex = 0
+      let selectedAnswer = null
+      let score = 0
+      let timeLeft = 8 * 60
+      let timerId = null
+      function clock(seconds) { return `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}` }
+      function stopTimer() { if (timerId !== null) { clearInterval(timerId); timerId = null } }
+      function finishQuiz() { quizPhase = 'complete'; stopTimer(); renderQuiz() }
+      function startQuiz() {
+        questionIndex = 0; selectedAnswer = null; score = 0; timeLeft = 8 * 60; quizPhase = 'active'; renderQuiz(); stopTimer()
+        timerId = setInterval(() => {
+          timeLeft = Math.max(0, timeLeft - 1)
+          const display = document.getElementById('timer-display')
+          if (display) { display.textContent = clock(timeLeft); display.classList.toggle('timer-low', timeLeft < 60) }
+          if (timeLeft === 0) finishQuiz()
+        }, 1000)
+      }
+      function renderQuiz() {
+        if (quizPhase === 'intro') {
+          quizPanel.innerHTML = `<div class="quiz-intro"><div class="quiz-illustration"><span class="quiz-coin"><span>$</span></span><span class="quiz-line line-one"></span><span class="quiz-line line-two"></span><span class="quiz-spark">✳</span></div><p>Eight minutes. Eight questions. Instant feedback after every answer.</p><div class="quiz-facts"><span>◷ &nbsp;08:00 TIMER</span><span>◎ &nbsp;FINANCE BASICS</span></div><button class="primary-button quiz-start" data-start>Start the quiz <span>→</span></button></div>`
+        } else if (quizPhase === 'active') {
+          const [prompt, options, answer, explanation] = questions[questionIndex]
+          quizPanel.innerHTML = `<div class="quiz-active"><div class="quiz-progress-line"><span>QUESTION ${questionIndex + 1} <i>/ ${questions.length}</i></span><span class="timer-display${timeLeft < 60 ? ' timer-low' : ''}"><span>◷</span> <span id="timer-display">${clock(timeLeft)}</span></span></div><div class="quiz-bar"><span style="width:${((questionIndex + 1) / questions.length) * 100}%"></span></div><h4>${prompt}</h4><div class="answer-list">${options.map((option, index) => {const isCorrect = index === answer; const answerClass = selectedAnswer === null ? '' : isCorrect ? ' answer-correct' : index === selectedAnswer ? ' answer-incorrect' : ' answer-muted'; return `<button class="answer-option${answerClass}" data-answer="${index}" ${selectedAnswer !== null ? 'disabled' : ''}><span class="answer-letter">${String.fromCharCode(65 + index)}</span><span>${option}</span>${selectedAnswer !== null && isCorrect ? '<span>✓</span>' : ''}</button>`}).join('')}</div>${selectedAnswer !== null ? `<div class="answer-explanation${selectedAnswer === answer ? ' is-right' : ''}"><b>${selectedAnswer === answer ? 'That’s right.' : 'Not quite.'}</b> ${explanation}</div><button class="next-question" data-next>${questionIndex === questions.length - 1 ? 'See your score' : 'Next question'} <span>→</span></button>` : ''}</div>`
+        } else {
+          quizPanel.innerHTML = `<div class="quiz-result"><div class="result-medal">★</div><span class="section-kicker">PRACTICE COMPLETE</span><strong>${score}<small> / ${questions.length}</small></strong><p>${score === questions.length ? 'Excellent work. You’re dialed in.' : score >= 5 ? 'Solid progress. Keep sharpening the details.' : 'Good first pass. Review the explanations and try again.'}</p><div class="result-score-line"><span>ACCURACY</span><b>${Math.round(score / questions.length * 100)}%</b></div><button class="primary-button quiz-start" data-start>↻ &nbsp;Try again</button></div>`
+        }
+      }
+      quizPanel.addEventListener('click', (event) => {
+        if (event.target.closest('[data-start]')) { startQuiz(); return }
+        const answerButton = event.target.closest('[data-answer]')
+        if (answerButton && selectedAnswer === null) {
+          selectedAnswer = Number(answerButton.dataset.answer)
+          if (selectedAnswer === questions[questionIndex][2]) score += 1
+          renderQuiz()
+          return
+        }
+        if (event.target.closest('[data-next]')) {
+          if (questionIndex === questions.length - 1) { finishQuiz(); return }
+          questionIndex += 1; selectedAnswer = null; renderQuiz()
+        }
+      })
+
+      const authorDialog = document.getElementById('author-dialog')
+      document.querySelectorAll('[data-open-autobiography]').forEach((button) => {
+        button.addEventListener('click', () => {
+          if (typeof authorDialog.showModal === 'function') authorDialog.showModal()
+          else authorDialog.setAttribute('open', '')
+        })
+      })
+      document.querySelectorAll('[data-close-autobiography]').forEach((button) => {
+        button.addEventListener('click', () => authorDialog.close())
+      })
+      authorDialog.addEventListener('click', (event) => {
+        if (event.target === authorDialog) authorDialog.close()
+      })
+    </script>
+  </body>
+</html>
